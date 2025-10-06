@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الرعاية الصحية الذكي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .navbar {
+            background: rgba(30, 41, 59, 0.95) !important;
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 1rem;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--secondary);
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin: 0 2px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero-section {
+            padding: 3rem 0;
+            margin-top: 2rem;
+        }
+        
+        .hero-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            padding: 3rem;
+            color: #333;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .form-section {
+            padding: 2rem 0;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .form-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-body {
+            padding: 2rem;
+        }
+        
+        .symptom-input {
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            padding: 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            resize: none;
+            width: 100%;
+        }
+        
+        .symptom-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .voice-btn {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #f8fafc;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            z-index: 5;
+        }
+        
+        .voice-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .submit-btn {
+            background: var(--primary);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            color: white;
+            margin-top: 1rem;
+        }
+        
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+        
+        .results-section {
+            padding: 2rem 0;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .result-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .result-body {
+            padding: 2rem;
+        }
+        
+        .info-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .info-btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .info-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .disease-btn { background: linear-gradient(135deg, #F39334, #ff6b6b); }
+        .description-btn { background: linear-gradient(135deg, #268AF3, #4facfe); }
+        .precaution-btn { background: linear-gradient(135deg, #F371F9, #c471f5); }
+        .medications-btn { background: linear-gradient(135deg, #F8576F, #ff6b6b); }
+        .workouts-btn { background: linear-gradient(135deg, #99F741, #4facfe); }
+        .diets-btn { background: linear-gradient(135deg, #E5E23D, #f9d423); }
+        
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.5rem;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .footer {
+            background: rgba(30, 41, 59, 0.95);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .language-switcher {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-switcher {
+                position: static;
+                text-align: center;
+                margin: 1rem 0;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* إصلاح مشكلة الترجمه */
+        .goog-te-banner-frame {
+            display: none !important;
+        }
+        
+        body {
+            top: 0px !important;
+        }
+        
+        .goog-te-menu-frame {
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        }
+        
+        .goog-te-menu-value {
+            color: #fff !important;
+        }
+        
+        .goog-te-menu-value span {
+            color: #fff !important;
+        }
+        
+        .goog-te-gadget .goog-te-combo {
+            margin: 4px 0;
+            background: #f8f9fa;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='img.png') }}" alt="MEDICINE CENTER">
+                </div>
+                <span>MEDICINE CENTER</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">عن التطبيق</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact">اتصل بنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/developer">المطور</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/shopping">استشارات طبية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/blog">المدونة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Medibot">طبي الافتراضي</a>
+                    </li>
+                </ul>
+                
+                <!-- زر الترجمة -->
+                <div id="google_translate_element" class="ms-3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- مبدل اللغة -->
+    <div class="language-switcher">
+        <div class="btn-group">
+            <button class="btn btn-sm btn-outline-light active" onclick="setLanguage('ar')">العربية</button>
+            <button class="btn btn-sm btn-outline-light" onclick="setLanguage('en')">English</button>
+        </div>
+    </div>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-card fade-in">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="hero-content">
+                            <h1 class="hero-title">الرعاية الصحية الذكية</h1>
+                            <p class="hero-subtitle">نظام متكامل للتشخيص الطبي المدعوم بالذكاء الاصطناعي لتقديم رعاية صحية أفضل</p>
+                            
+                            <div class="feature-grid">
+                                <div class="feature-card">
+                                    <i class="fas fa-robot feature-icon"></i>
+                                    <h5>تشخيص بالذكاء الاصطناعي</h5>
+                                    <p>تشخيص دقيق بناءً على الأعراض باستخدام خوارزميات متقدمة</p>
+                                </div>
+                                <div class="feature-card">
+                                    <i class="fas fa-pills feature-icon"></i>
+                                    <h5>توصيات دوائية</h5>
+                                    <p>اقتراحات دوائية مخصصة حسب الحالة والعمر</p>
+                                </div>
+                                <div class="feature-card">
+                                    <i class="fas fa-shield-alt feature-icon"></i>
+                                    <h5>آمن وموثوق</h5>
+                                    <p>بياناتك محمية ومشفرة بأعلى معايير الأمان</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="form-card fade-in">
+                            <div class="form-header">
+                                <h3><i class="fas fa-stethoscope me-2"></i>تشخيص الأعراض</h3>
+                            </div>
+                            <div class="form-body">
+                                <form id="predictionForm" action="/predict" method="post">
+                                    <div class="mb-3">
+                                        <label for="symptoms" class="form-label fw-bold">أدخل أعراضك:</label>
+                                        <div class="input-group">
+                                            <textarea class="form-control symptom-input" id="symptoms" name="symptoms" 
+                                                      rows="4" placeholder="مثال: صداع, حمى, سعال" required></textarea>
+                                            <button type="button" class="voice-btn" id="startSpeechRecognition">
+                                                <i class="fas fa-microphone"></i>
+                                            </button>
+                                        </div>
+                                        <div class="form-text mt-2">يمكنك كتابة الأعراض أو استخدام خاصية التعرف الصوتي</div>
+                                    </div>
+                                    
+                                    <input type="hidden" id="language" name="language" value="ar">
+                                    
+                                    <button type="submit" class="submit-btn">
+                                        <i class="fas fa-search me-2"></i>تشخيص الآن
+                                    </button>
+                                    
+                                    {% if message %}
+                                    <div class="alert alert-warning mt-3" role="alert">
+                                        {{ message }}
+                                    </div>
+                                    {% endif %}
+                                </form>
+                                
+                                <!-- زر طبيبي -->
+                                <div class="text-center mt-3">
+                                    <a href="https://www.altibbi.com" class="btn btn-success" style="padding: 10px 20px;">
+                                        <i class="fas fa-user-md me-2"></i>طبيبي
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم النتائج -->
+    {% if predicted_disease %}
+    <section class="results-section container">
+        <div class="result-card fade-in">
+            <div class="result-header">
+                <h3><i class="fas fa-diagnoses me-2"></i>نتائج التشخيص</h3>
+            </div>
+            <div class="result-body">
+                <p class="text-center mb-4">بناءً على الأعراض التي قدمتها، إليك النتائج والتوصيات:</p>
+                
+                <div class="info-buttons">
+                    <a class="info-btn disease-btn" data-bs-toggle="modal" data-bs-target="#diseaseModal">
+                        <i class="fas fa-disease"></i>المرض المتوقع
+                    </a>
+                    <a class="info-btn description-btn" data-bs-toggle="modal" data-bs-target="#descriptionModal">
+                        <i class="fas fa-file-medical"></i>وصف المرض
+                    </a>
+                    <a class="info-btn precaution-btn" data-bs-toggle="modal" data-bs-target="#precautionModal">
+                        <i class="fas fa-shield-virus"></i>إجراءات الوقاية
+                    </a>
+                    <a class="info-btn medications-btn" data-bs-toggle="modal" data-bs-target="#medicationsModal">
+                        <i class="fas fa-pills"></i>الأدوية المقترحة
+                    </a>
+                    <a class="info-btn workouts-btn" data-bs-toggle="modal" data-bs-target="#workoutsModal">
+                        <i class="fas fa-running"></i>تمارين رياضية
+                    </a>
+                    <a class="info-btn diets-btn" data-bs-toggle="modal" data-bs-target="#dietsModal">
+                        <i class="fas fa-apple-alt"></i>النظام الغذائي
+                    </a>
+                </div>
+                
+                <div class="alert alert-info mt-4 text-center">
+                    <i class="fas fa-info-circle me-2"></i>
+                    هذه النتائج استشارية فقط ولا تغني عن استشارة الطبيب المتخصص
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>© 2023 نظام الرعاية الصحية الذكي. جميع الحقوق محفوظة.</p>
+            <p>مجموعة الطلاب ايمن الغيلي ,مصعب الخطفاء , حسن اغا , محمد امين</p>
+            <div class="mt-2">
+                <a href="#" class="text-light me-3"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-light me-3"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="text-light"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- النوافذ المنبثقة (Modals) -->
+    
+    <!-- Disease Modal -->
+    <div class="modal fade" id="diseaseModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header disease-btn text-white">
+                    <h5 class="modal-title"><i class="fas fa-disease me-2"></i>المرض المتوقع</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>{{ predicted_disease }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Description Modal -->
+    <div class="modal fade" id="descriptionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header description-btn text-white">
+                    <h5 class="modal-title"><i class="fas fa-file-medical me-2"></i>وصف المرض</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>{{ dis_des }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Precaution Modal -->
+    <div class="modal fade" id="precautionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header precaution-btn text-white">
+                    <h5 class="modal-title"><i class="fas fa-shield-virus me-2"></i>إجراءات الوقاية</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul>
+                        {% for i in my_precautions %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medications Modal -->
+    <div class="modal fade" id="medicationsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header medications-btn text-white">
+                    <h5 class="modal-title"><i class="fas fa-pills me-2"></i>الأدوية المقترحة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul>
+                        {% for i in medications %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workouts Modal -->
+    <div class="modal fade" id="workoutsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header workouts-btn text-white">
+                    <h5 class="modal-title"><i class="fas fa-running me-2"></i>تمارين رياضية</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul>
+                        {% for i in workout %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diets Modal -->
+    <div class="modal fade" id="dietsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header diets-btn text-white">
+                    <h5 class="modal-title"><i class="fas fa-apple-alt me-2"></i>النظام الغذائي</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul>
+                        {% for i in my_diet %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Translate Widget -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'ar,en,fr,es',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // التعرف على الكلام
+        const startSpeechRecognitionButton = document.getElementById('startSpeechRecognition');
+        const symptomsInput = document.getElementById('symptoms');
+        
+        if (startSpeechRecognitionButton) {
+            startSpeechRecognitionButton.addEventListener('click', startSpeechRecognition);
+        }
+        
+        function startSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                
+                recognition.lang = 'ar-SA';
+                recognition.interimResults = false;
+                recognition.maxAlternatives = 1;
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    symptomsInput.value = transcript;
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error', event.error);
+                    alert('حدث خطأ في التعرف على الكلام: ' + event.error);
+                };
+                
+                recognition.start();
+            } else {
+                alert('المتصفح الحالي لا يدعم التعرف على الكلام. يرجى استخدام Chrome أو Edge.');
+            }
+        }
+        
+        // تبديل اللغة
+        function setLanguage(lang) {
+            document.getElementById('language').value = lang;
+            
+            if (lang === 'en') {
+                document.querySelector('html').dir = 'ltr';
+                document.querySelector('html').lang = 'en';
+                // يمكن إضافة المزيد من التحديثات للنصوص
+            } else {
+                document.querySelector('html').dir = 'rtl';
+                document.querySelector('html').lang = 'ar';
+            }
+            
+            // تحديث أزرار اللغة
+            document.querySelectorAll('.language-switcher .btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // إضافة تأثيرات للبطاقات عند التمرير
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.fade-in');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (cardTop < windowHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // تهيئة تأثيرات البطاقات
+        document.querySelectorAll('.fade-in').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        // تشغيل تأثيرات البطاقات عند التحميل
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach(card => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
